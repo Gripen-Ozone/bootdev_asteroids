@@ -1,6 +1,7 @@
 import pygame
 from constants import *
 from logger import log_state
+import player
 
 
 def main():
@@ -26,8 +27,18 @@ def main():
 			if event.type == pygame.QUIT:
 				return
 
+		#player object initialization
+		player_object = Player(SCREEN_WIDTH/2 , SCREEN_HEIGHT/2, PLAYER_RADIUS)
+
+		#player object draw
+		player.draw(screen)
+
+		#screen refresh and fps limiter
 		pygame.display.flip()
 		dt = clock.tick(60) / 1000
+
+
+
 
 if __name__ == "__main__":
     main()
