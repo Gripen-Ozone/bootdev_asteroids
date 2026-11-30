@@ -19,8 +19,8 @@ def main():
 	dt = 0.0
 
 	# Create groups for game objects
-	updatable = Pygame.sprite.Group()
-	drawable = Pygame.sprite.Group()
+	updatable = pygame.sprite.Group()
+	drawable = pygame.sprite.Group()
 
 	# assign the Player class to the updatable and drawable groups
 	# MUST BE DONE BEFORE CREATING player_object so it assigns it correctly.
@@ -44,10 +44,12 @@ def main():
 		screen.fill("black")
 
 		#update position of all objects in updateable
-		updatable.update(dt)
+		for object in updatable:
+			object.update(dt)
 
 		# drawable group object draw
-		drawable.draw(screen)
+		for object in drawable:
+			object.draw(screen)
 		
 		#screen refresh and fps limiter
 		dt = clock.tick(60) / 1000
