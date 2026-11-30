@@ -9,11 +9,11 @@ class CircleShape(pygame.sprite.Sprite):
 		if hasattr(self, "containers"):
 			super().__init__(*self.containers)
 		else:
-			super().__init()
+			super().__init__()
 
 
-		self.position: pygame.Vector2 = pygame.Vector2(x, y)
-		self.velocity = pygame.Vector(0, 0)
+		self.position = pygame.Vector2(x, y)
+		self.velocity = pygame.Vector2(0, 0)
 		self.radius = radius
 
 	def draw(self, screen: pygame.Surface) -> None:

@@ -1,7 +1,7 @@
 import pygame
 from constants import *
 from logger import log_state
-import player
+from player import *
 
 
 def main():
@@ -12,33 +12,39 @@ def main():
 	#initialize the game and draw a screen
 	pygame.init()
 	screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+	screen.fill("black")
 
 	#Create fps limiter
 	clock = pygame.time.Clock()
 	dt = 0.0
 
+	# player object initialization
+	player_object = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, PLAYER_RADIUS)
+
+	# player object draw
+	player_object.draw(screen)
+
 	#Creating the game loop
 	while True:
 		log_state()
-		screen.fill("black")
 		for event in pygame.event.get():
 
 			#Quit function
 			if event.type == pygame.QUIT:
 				return
 
-		#player object initialization
-		player_object = Player(SCREEN_WIDTH/2 , SCREEN_HEIGHT/2, PLAYER_RADIUS)
+		screen.fill("black")
 
-		#player object draw
-		player.draw(screen)
+		#place the player in the updated position
+		player_object.update(dt)
 
+		# player object draw
+		player_object.draw(screen)
+		
 		#screen refresh and fps limiter
-		pygame.display.flip()
 		dt = clock.tick(60) / 1000
-
-
-
+		pygame.display.flip()
+		
 
 if __name__ == "__main__":
     main()
