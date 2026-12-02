@@ -3,6 +3,9 @@ from constants import *
 from logger import log_state
 from player import *
 
+from asteroids import *
+from asteroidfield import *
+
 
 def main():
 	print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -21,16 +24,25 @@ def main():
 	# Create groups for game objects
 	updatable = pygame.sprite.Group()
 	drawable = pygame.sprite.Group()
+	asteroids = pygame.sprite.Group()	
 
-	# assign the Player class to the updatable and drawable groups
+	# assign the Player and asteroid class to the updatable and drawable groups
 	# MUST BE DONE BEFORE CREATING player_object so it assigns it correctly.
 	Player.containers = (updatable, drawable)
+	Asteroid.containers = (updatable, drawable, asteroids)
+	AsteroidField.containers = (updatable)
 
-	# player object initialization
+	# player object initialization and draw
 	player_object = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, PLAYER_RADIUS)
-
-	# player object draw
 	player_object.draw(screen)
+
+	#NO LONGER NEEDED | SINCE THE ASTEROIDS ARE BEING SPAWNED AS PART OF THE ASTEROID FIELD WE DONT NEED AN EXTRA ONE ASTEROID
+	# asteroid object initialization and draw
+	#asteroid_object = Asteroid()
+	#asteroid_object.draw(screen)
+
+	#asteroid field object creations
+	asteroid_field_object = AsteroidField()
 
 	#Creating the game loop
 	while True:
