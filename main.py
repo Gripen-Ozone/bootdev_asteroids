@@ -1,6 +1,7 @@
 import pygame
+import sys
 from constants import *
-from logger import log_state
+from logger import log_state, log_event
 from player import *
 
 from asteroids import *
@@ -58,6 +59,13 @@ def main():
 		#update position of all objects in updateable
 		for object in updatable:
 			object.update(dt)
+
+		# check collisions
+		for rock in asteroids:
+			if rock.collides_with(player_object):
+				log_event("player_hit")
+				print(f"Game over!")
+				sys.exit()
 
 		# drawable group object draw
 		for object in drawable:
