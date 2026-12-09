@@ -7,6 +7,7 @@ from player import *
 from asteroids import *
 from asteroidfield import *
 
+from shot import *
 
 def main():
 	print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -25,13 +26,15 @@ def main():
 	# Create groups for game objects
 	updatable = pygame.sprite.Group()
 	drawable = pygame.sprite.Group()
-	asteroids = pygame.sprite.Group()	
+	asteroids = pygame.sprite.Group()
+	shots = pygame.sprite.Group()
 
 	# assign the Player and asteroid class to the updatable and drawable groups
 	# MUST BE DONE BEFORE CREATING player_object so it assigns it correctly.
 	Player.containers = (updatable, drawable)
 	Asteroid.containers = (updatable, drawable, asteroids)
 	AsteroidField.containers = (updatable)
+	Shot.containers = (drawable, updatable, shots)
 
 	# player object initialization and draw
 	player_object = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2, PLAYER_RADIUS)
