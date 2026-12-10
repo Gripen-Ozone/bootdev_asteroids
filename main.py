@@ -73,7 +73,7 @@ def main():
 				sys.exit()
 			for shot in shots:
 				if rock.collides_with(shot):
-					rock.kill()
+					rock.split()
 					shot.kill()
 					log_event("asteroid_shot")
 
