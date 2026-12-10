@@ -1,3 +1,5 @@
+from os import kill
+
 import pygame
 import sys
 from constants import *
@@ -69,6 +71,11 @@ def main():
 				log_event("player_hit")
 				print(f"Game over!")
 				sys.exit()
+			for shot in shots:
+				if rock.collides_with(shot):
+					rock.kill()
+					shot.kill()
+					log_event("asteroid_shot")
 
 		# drawable group object draw
 		for object in drawable:
