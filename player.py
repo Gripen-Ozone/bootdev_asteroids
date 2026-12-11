@@ -5,9 +5,8 @@ from shot import *
 
 class Player(CircleShape):
     def __init__(self, x: float, y: float, radius: float):
-        super().__init__(x, y, radius)
-        self.radius = PLAYER_RADIUS
-        self.rotation = 0
+        super().__init__(x, y, PLAYER_RADIUS)
+        self.rotation = 0.0
         self.shoot_timer = 0
 
     def triangle(self) -> list[pygame.Vector2]:
